@@ -1,14 +1,43 @@
 import React from 'react';
 import 'bootstrap-icons/font/bootstrap-icons.css'
+import Swal from 'sweetalert2';
+import { IChartArea } from './chatarea';
 
 export interface IMessage {
     role: 'user' | 'ai'
     content: React.ReactNode
+    array?: IChartArea[]
     sqlQuery: string | boolean
     response: string | boolean
 }
 
-const MessageBubble = ({ role, content, sqlQuery, response }: IMessage) => {
+const MessageBubble = ({ role, content, sqlQuery, response, array }: IMessage) => {
+
+    const handleClipboard = (message: string) => {
+        if (array) {
+
+            Swal.fire({
+                theme: 'dark',
+                icon: 'success',
+                text: 'Berhasil menyalin ke clipboard',
+                showConfirmButton: false,
+                toast: true,
+                timer: 2000,
+                timerProgressBar: true
+            })
+
+            const result = `
+            response:
+            ${message}
+            content:
+            ${JSON.stringify(array)}
+            `
+            navigator.clipboard.writeText(result)
+        }else{
+            console.log("Array tidak ditemukan")
+        }
+    }
+
     if (role === 'user') {
         return (
             <div className="flex justify-end w-full mb-6 px-4">
@@ -50,10 +79,12 @@ const MessageBubble = ({ role, content, sqlQuery, response }: IMessage) => {
                                 {response.toString()}
                             </div>
                             <div className="flex gap-2 mt-2">
-                                <button className="text-neutral-500 hover:text-neutral-300 transition-colors p-1 rounded-md hover:bg-neutral-800">
-                                    <i className="bi bi-hand-thumbs-up"></i>
+                                <button className="text-neutral-500 hover:text-neutral-300 transition-colors p-2 rounded-xl hover:bg-neutral-800"
+                                    onClick={() => handleClipboard(response.toString())}>
+                                    <span>Copy response</span>
+                                    <i className="bi bi-clipboard mx-2"></i>
                                 </button>
-                                <button className="text-neutral-500 hover:text-neutral-300 transition-colors p-1 rounded-md hover:bg-neutral-800">
+                                {/* <button className="text-neutral-500 hover:text-neutral-300 transition-colors p-1 rounded-md hover:bg-neutral-800">
                                     <i className="bi bi-hand-thumbs-down"></i>
                                 </button>
                                 <button className="text-neutral-500 hover:text-neutral-300 transition-colors p-1 rounded-md hover:bg-neutral-800">
@@ -61,7 +92,7 @@ const MessageBubble = ({ role, content, sqlQuery, response }: IMessage) => {
                                 </button>
                                 <button className="text-neutral-500 hover:text-neutral-300 transition-colors p-1 rounded-md hover:bg-neutral-800">
                                     <i className="bi bi-three-dots-vertical"></i>
-                                </button>
+                                </button> */}
                             </div>
                         </section>
                     )}

@@ -52,7 +52,10 @@ const ChatInput = ({ user, slug }: IChatInput) => {
     const inputRef = useRef<HTMLTextAreaElement>(null)
 
     useEffect(() => {
-
+        // setTimeout(() => {
+        //     if(user.id == 404) location.href = '/login'
+        //     // console.log(user)
+        // }, 5000); 
         if (slug) {
 
             const token = typeof window ? localStorage.getItem("token") : null
